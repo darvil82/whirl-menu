@@ -38,7 +38,7 @@ img {
 	display: block;
 }
 
-.bubble {
+.balloon {
 	position: absolute;
 	top: calc(100% + 0.4rem);
 	border-radius: 5rem;

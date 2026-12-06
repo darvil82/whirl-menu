@@ -13,12 +13,12 @@
 
 	let {
 		channel,
-		bubblePosition,
+		balloonPosition,
 		position,
 		moving
 	}: {
 		channel?: RuntimeChannel;
-		bubblePosition: AnchorPosition;
+		balloonPosition: AnchorPosition;
 		position: [number, number];
 		moving: boolean;
 	} = $props();

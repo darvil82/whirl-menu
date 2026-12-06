@@ -5,6 +5,7 @@
 		RuntimeChannel
 	} from '#lib/scripts/menu/channels/runtimeChannel.ts';
 	import { Menu } from '#lib/scripts/menu/menu.ts';
+	import type { AnchorPosition } from '#lib/scripts/utils.svelte.ts';
 	import Channel from './Channel.svelte';
 
 	const {
@@ -17,7 +18,7 @@
 		moving: boolean;
 	} = $props();
 
-	function getChannelPosition(i: number): 'left' | 'right' | 'center' {
+	function getChannelPosition(i: number): AnchorPosition {
 		if (i % PAGE_NUM_COLUMNS == 0) return 'left';
 		if (i % PAGE_NUM_COLUMNS == 3) return 'right';
 		return 'center';
@@ -37,7 +38,7 @@
 			<Channel
 				position={RuntimeChannel.getPosAbs(i, page)}
 				channel={Menu.instance().channels.storage.getAtAbs(i, page)}
-				bubblePosition={getChannelPosition(i)}
+				balloonPosition={getChannelPosition(i)}
 				{...extraOptions}
 			/>
 		{:else}
