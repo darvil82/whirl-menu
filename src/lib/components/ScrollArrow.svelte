@@ -20,7 +20,7 @@
 	let clicked = $state(false);
 	let isHovering = false;
 	let hoverInterval: number | undefined;
-	let label: '+' | '-' = $derived(position === 'left' ? '-' : '+');
+	let label = $derived(position === 'left' ? '-' : '+');
 
 	function onclick(event?: MouseEvent | undefined) {
 		if (event && event.button !== 0) return;
@@ -42,7 +42,7 @@
 		}
 	}
 
-	function onmouseover(e: MouseEvent) {
+	function onmouseEnter(e: MouseEvent) {
 		if (isHovering) return;
 
 		isHovering = true;
@@ -71,7 +71,7 @@
 <button
 	class={`arrow-wrapper ${position}`}
 	onmousedown={onclick}
-	{onmouseover}
+	onmouseover={onmouseEnter}
 	{onmouseleave}
 	class:show
 	class:clicked

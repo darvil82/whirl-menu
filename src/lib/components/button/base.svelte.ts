@@ -24,7 +24,7 @@ export class ButtonBehavior {
 			noBorder: false,
 			clickSound: SOUNDS.BUTTON.click1,
 			delayedClick: true,
-			onclick: () => {},
+			onclick: () => { },
 			...props()
 		};
 	}
@@ -78,12 +78,12 @@ export class ButtonBehavior {
 	}
 
 	public detach = () => {
-		this._element?.removeEventListener('mousedown', this.onclick);
-		this._element?.removeEventListener('mouseover', this.hover);
+		this._element?.removeEventListener('click', this.onclick);
+		this._element?.removeEventListener('mouseenter', this.hover);
 	};
 
 	public attach = () => {
-		this._element?.addEventListener('mousedown', this.onclick);
-		this._element?.addEventListener('mouseover', this.hover);
+		this._element?.addEventListener('click', this.onclick);
+		this._element?.addEventListener('mouseleave', this.hover);
 	};
 }

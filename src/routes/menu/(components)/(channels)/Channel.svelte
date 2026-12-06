@@ -112,7 +112,7 @@
 	class="channel-wrapper"
 	class:active={(channel != undefined) != Menu.instance().channels.draggableEnvironment.isDragging}
 	class:other-moving={Menu.instance().channels.draggableEnvironment.isDragging && channel}
-	onmouseover={hover}
+	onmouseenter={hover}
 >
 	<div class="content" class:crt-animation={crtAnimation}>
 		{#if channel}
