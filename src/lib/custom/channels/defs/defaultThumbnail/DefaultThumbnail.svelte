@@ -20,15 +20,27 @@
 		isolation: isolate;
 		display: grid;
 		place-items: center;
-		background: linear-gradient(to top, var(--bg-2), var(--bg-1) 20%, var(--bg-1) 90%, var(--highlight));
+		background: linear-gradient(
+			to top,
+			var(--bg-2),
+			var(--bg-1) 20%,
+			var(--bg-1) 90%,
+			var(--highlight)
+		);
 
 		&::before {
 			content: '';
 			position: absolute;
 			inset: 0;
 			top: -100%;
-			background: lines-repeating-gradient(transparent, var(--bg-2));
-			animation: scroll 30s linear infinite;
+			background: repeating-linear-gradient(
+				to bottom,
+				var(--bg-2),
+				var(--bg-2) 0.2vh,
+				transparent 0.2vh,
+				transparent 0.8vh
+			);
+			animation: scroll-repeating-bg 30s linear infinite;
 			z-index: -1;
 		}
 
@@ -62,7 +74,7 @@
 				white 64%,
 				transparent 68%
 			);
-			animation: scroll 60s calc(var(--start-offset, 0) * -1s) linear infinite;
+			animation: scroll-effects 60s calc(var(--start-offset, 0) * -1s) linear infinite;
 			opacity: 0.2;
 		}
 
@@ -84,7 +96,7 @@
 		text-shadow: 0 0 0.3rem currentColor;
 	}
 
-	@keyframes scroll {
+	@keyframes scroll-repeating-bg {
 		from {
 			translate: 0 50%;
 		}
@@ -111,7 +123,7 @@
 		}
 	}
 
-	@keyframes scroll {
+	@keyframes scroll-effects {
 		from {
 			translate: 0 100%;
 		}

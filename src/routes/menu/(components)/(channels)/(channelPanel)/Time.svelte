@@ -92,7 +92,6 @@
 
 		.colon {
 			animation: blink 1s infinite alternate;
-			/* width: 1rem; */
 		}
 	}
 

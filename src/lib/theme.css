@@ -6,6 +6,7 @@
 	--color-gray-dark: #9b9b9b;
 	--color-dark: #525252;
 	--highlight-border: 0.3rem solid var(--color-highlight-blue);
+
 	--background-repeating-gradient: repeating-linear-gradient(to bottom,
 			var(--color-light),
 			var(--color-light) 0.2vh,
