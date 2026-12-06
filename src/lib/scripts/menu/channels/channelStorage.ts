@@ -75,7 +75,7 @@ export class ChannelStorage {
 
 		if (!storedChannels) {
 			ChannelStorage.ns.log('No storage definition found. Loading defaults.');
-			return [...defined_channels].map((c) => new RuntimeChannel(c));
+			return defined_channels.map((c) => new RuntimeChannel(c));
 		}
 
 		ChannelStorage.ns.log('Loading from storage...');

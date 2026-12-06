@@ -23,7 +23,6 @@
 		moving: boolean;
 	} = $props();
 
-	let dragging = $state(false);
 	let crtAnimation = $state(false);
 	let channelElement: HTMLButtonElement;
 
@@ -34,7 +33,7 @@
 	}
 
 	function onClick(e: MouseEvent) {
-		if (dragging || !channel || crtAnimation || moving) return;
+		if (!channel || crtAnimation || moving) return;
 
 		SimpleSound.play(SOUNDS.BUTTON.click2);
 		Menu.instance().channels.storage.refreshDOMRects();
@@ -47,7 +46,6 @@
 			return;
 		}
 
-		dragging = true;
 		SimpleSound.play(SOUNDS.CHANNEL.hold);
 		ctx.accept(channel);
 		channel = undefined;
@@ -55,7 +53,6 @@
 
 	function onDropOutside(ctx: DragContext<RuntimeChannel>) {
 		channel = ctx.extraData!;
-		dragging = false;
 		channel.position = position;
 		SimpleSound.play(SOUNDS.MISC.error);
 	}
@@ -78,7 +75,6 @@
 			crtAnimation = false;
 		}, 750);
 
-		dragging = false;
 		Menu.instance().channels.storage.updateAndSave(newChannel, (c) => {
 			c.position = position;
 		});
@@ -119,7 +115,7 @@
 	onmouseover={hover}
 >
 	<div class="content" class:crt-animation={crtAnimation}>
-		{#if channel && !dragging}
+		{#if channel}
 			<channel.thumbnail {...getChannelThumbnailData()} />
 		{:else}
 			<DefaultThumbnail {...getChannelThumbnailData()} />
