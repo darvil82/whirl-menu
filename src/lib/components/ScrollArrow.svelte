@@ -1,4 +1,4 @@
-<script lang="typescript">
+<script lang="ts">
 	import { PAGE_SCROLL_DELAY } from '#lib/scripts/menu/channels/runtimeChannel.ts';
 	import { Menu } from '#lib/scripts/menu/menu.ts';
 	import { onMount } from 'svelte';
@@ -88,12 +88,12 @@
 	</div>
 </button>
 
-<style lang="scss">
+<style>
 	.arrow-wrapper {
 		position: fixed;
 		top: calc(
 			50% - 10vh
-		); // they're not positioned inside the actual channel pannel so we gotta do this
+		); /* they're not positioned inside the actual channel pannel so we gotta do this */
 		translate: 0 -50%;
 		z-index: 1000;
 		scale: 0.8;
@@ -104,12 +104,12 @@
 		--pos: 2.5vw;
 		--pos-2: calc(var(--pos) + 0.5vw);
 
-		// hitbox
+		/* hitbox */
 		&::before {
 			content: '';
 			position: absolute;
 			inset: -50% -120%;
-			// outline: red 0.2em solid;
+			/* outline: red 0.2em solid; */
 		}
 
 		.move-indicator {
@@ -121,12 +121,6 @@
 			transform-origin: 100%;
 			transition: visibility 0.05s linear;
 			animation: hide-move-indicator 0.1s forwards;
-
-			@keyframes hide-move-indicator {
-				to {
-					scale: 0.5;
-				}
-			}
 
 			span {
 				font-size: 14vh;
@@ -155,24 +149,6 @@
 			transform-origin: right;
 			animation: arrow-expand 0.2s 0.05s;
 
-			@keyframes arrow-expand {
-				50% {
-					scale: 0.7 1;
-				}
-				100% {
-					scale: 1 1;
-				}
-			}
-
-			@keyframes arrow-retract {
-				50% {
-					scale: 1 0.5;
-				}
-				100% {
-					scale: 1 1;
-				}
-			}
-
 			&::before {
 				content: '';
 				inset: 0;
@@ -193,21 +169,15 @@
 				transform: translateX(20rem);
 				visibility: hidden;
 			}
-
-			@keyframes arrow-anim-right {
-				to {
-					right: var(--pos-2);
-				}
-			}
 		}
 
 		&.left {
 			left: var(--pos);
-			transform: scaleX(-1); // invert the whole thing
+			transform: scaleX(-1); /* invert the whole thing */
 
 			.move-indicator {
 				--highlight-pos: 75%;
-				transform: scale(-1.15, 1.15) translateX(100%); // invert it again so it looks normal
+				transform: scale(-1.15, 1.15) translateX(100%); /* invert it again so it looks normal */
 			}
 
 			&:not(.show) {
@@ -216,12 +186,6 @@
 			}
 
 			animation: arrow-anim-left 0.5s infinite alternate;
-
-			@keyframes arrow-anim-left {
-				to {
-					left: var(--pos-2);
-				}
-			}
 		}
 
 		&.show:hover,
@@ -230,22 +194,6 @@
 				visibility: visible;
 				transition: visibility 0.05s 0.1s linear;
 				animation: show-move-indicator 0.12s 0.1s forwards;
-
-				@keyframes show-move-indicator {
-					0% {
-						scale: 0.5;
-					}
-
-					60% {
-						scale: 1;
-					}
-					80% {
-						scale: 0.95;
-					}
-					100% {
-						scale: 1;
-					}
-				}
 			}
 
 			.arrow {
@@ -259,18 +207,70 @@
 
 		&.clicked .move-indicator .wrapper::after {
 			animation: clicked 0.5s forwards;
+		}
+	}
 
-			@keyframes clicked {
-				20% {
-					opacity: 0.9;
-				}
-				40% {
-					opacity: 1;
-				}
-				100% {
-					opacity: 0;
-				}
-			}
+	@keyframes arrow-expand {
+		50% {
+			scale: 0.7 1;
+		}
+		100% {
+			scale: 1 1;
+		}
+	}
+
+	@keyframes arrow-retract {
+		50% {
+			scale: 1 0.5;
+		}
+		100% {
+			scale: 1 1;
+		}
+	}
+
+	@keyframes arrow-anim-right {
+		to {
+			right: var(--pos-2);
+		}
+	}
+
+	@keyframes hide-move-indicator {
+		to {
+			scale: 0.5;
+		}
+	}
+
+	@keyframes arrow-anim-left {
+		to {
+			left: var(--pos-2);
+		}
+	}
+
+	@keyframes show-move-indicator {
+		0% {
+			scale: 0.5;
+		}
+
+		60% {
+			scale: 1;
+		}
+		80% {
+			scale: 0.95;
+		}
+		100% {
+			scale: 1;
+		}
+	}
+
+	@keyframes clicked {
+		20% {
+			opacity: 0.9;
+		}
+		40% {
+			opacity: 1;
+		}
+		100% {
+			opacity: 0;
 		}
 	}
 </style>

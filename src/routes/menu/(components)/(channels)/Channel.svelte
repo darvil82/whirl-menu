@@ -1,4 +1,4 @@
-<script lang="typescript">
+<script lang="ts">
 	import SOUNDS from '#lib/assets/sounds/soundsDefinition.ts';
 	import DefaultThumbnail from '#lib/custom/channels/defs/defaultThumbnail/DefaultThumbnail.svelte';
 	import type { DragContext } from '#lib/scripts/draggables.svelte.ts';
@@ -127,7 +127,7 @@
 	</div>
 </button>
 
-<style lang="scss">
+<style>
 	.channel-wrapper {
 		position: relative;
 
@@ -137,7 +137,7 @@
 			inset: 0;
 			mask: url('../../../../lib/assets/images/channels/channel_hover_mask_lr.png');
 			mask-size: 100% 100%;
-			background: $color-highlight-blue;
+			background: var(--color-highlight-blue);
 			opacity: 0;
 			scale: 0.9;
 			transition: 0.5s ease-in;
@@ -178,7 +178,7 @@
 		mask-size: 100% 100%;
 		transition: filter 0.25s;
 
-		// crt animation effect
+		/* crt animation effect */
 		&::before {
 			content: '';
 			position: absolute;
@@ -186,36 +186,36 @@
 			background-color: white;
 			z-index: 1;
 			visibility: hidden;
-
-			@keyframes crt {
-				0% {
-					visibility: visible;
-					scale: 0.1 0.1;
-					opacity: 0;
-				}
-				15% {
-					scale: 0.1 0.8;
-					opacity: 1;
-				}
-				30% {
-					scale: 1 0.1;
-					opacity: 1;
-				}
-				45% {
-					scale: 1 1;
-					opacity: 1;
-				}
-				75% {
-					opacity: 1;
-				}
-				100% {
-					opacity: 0;
-				}
-			}
 		}
 
 		&.crt-animation::before {
 			animation: crt 0.75s forwards;
+		}
+	}
+
+	@keyframes crt {
+		0% {
+			visibility: visible;
+			scale: 0.1 0.1;
+			opacity: 0;
+		}
+		15% {
+			scale: 0.1 0.8;
+			opacity: 1;
+		}
+		30% {
+			scale: 1 0.1;
+			opacity: 1;
+		}
+		45% {
+			scale: 1 1;
+			opacity: 1;
+		}
+		75% {
+			opacity: 1;
+		}
+		100% {
+			opacity: 0;
 		}
 	}
 </style>

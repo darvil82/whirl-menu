@@ -2,7 +2,7 @@
 	<span>TEST</span>
 </div>
 
-<style lang="scss">
+<style>
 	.c {
 		font-size: 5em;
 		position: absolute;
@@ -13,21 +13,21 @@
 
 		span {
 			animation: dance 3s infinite;
+		}
+	}
 
-			@keyframes dance {
-				100% {
-					transform: rotate(0deg);
-				}
-				25% {
-					transform: rotate(5deg);
-				}
-				50% {
-					transform: rotate(-5deg);
-				}
-				75% {
-					transform: rotate(5deg);
-				}
-			}
+	@keyframes dance {
+		100% {
+			transform: rotate(0deg);
+		}
+		25% {
+			transform: rotate(5deg);
+		}
+		50% {
+			transform: rotate(-5deg);
+		}
+		75% {
+			transform: rotate(5deg);
 		}
 	}
 </style>

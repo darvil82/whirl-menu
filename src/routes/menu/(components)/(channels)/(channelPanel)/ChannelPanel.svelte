@@ -1,4 +1,4 @@
-<script lang="typescript">
+<script lang="ts">
 	import SOUNDS from '#lib/assets/sounds/soundsDefinition.ts';
 	import { MAX_PAGES, PAGE_SCROLL_DELAY } from '#lib/scripts/menu/channels/runtimeChannel.ts';
 	import { Menu } from '#lib/scripts/menu/menu.ts';
@@ -118,9 +118,7 @@
 	</div>
 {/if}
 
-<style lang="scss">
-	$border-thickness: 0.3rem;
-
+<style>
 	.channel-panel {
 		position: absolute;
 		inset-inline: 0;
@@ -140,10 +138,9 @@
 		display: flex;
 		align-self: stretch;
 		justify-content: start;
-		background: $background-repeating-gradient;
+		background: var(--background-repeating-gradient);
 		pointer-events: all;
-
-		outline: highlight-border($border-thickness);
+		outline: var(--highlight-border);
 	}
 
 	.channels-wrapper {
@@ -165,18 +162,6 @@
 		&.left {
 			translate: -100%;
 			animation: move-left 0.49s;
-		}
-
-		@keyframes move-right {
-			to {
-				translate: -100%;
-			}
-		}
-
-		@keyframes move-left {
-			to {
-				translate: 0;
-			}
 		}
 	}
 
@@ -205,8 +190,8 @@
 			background: linear-gradient(
 				to bottom,
 				white -20%,
-				$color-highlight-blue 40%,
-				$color-highlight-blue 60%,
+				var(--color-highlight-blue) 40%,
+				var(--color-highlight-blue) 60%,
 				white 120%
 			);
 			position: absolute;
@@ -214,6 +199,18 @@
 			mask: url('../../../../../lib/assets/images/channels/channel_mask_lr.png');
 			opacity: 0.8;
 			mask-size: 100% 100%;
+		}
+	}
+
+	@keyframes move-right {
+		to {
+			translate: -100%;
+		}
+	}
+
+	@keyframes move-left {
+		to {
+			translate: 0;
 		}
 	}
 </style>

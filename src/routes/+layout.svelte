@@ -1,5 +1,5 @@
-<script lang="typescript">
-	import '#lib/app.scss';
+<script lang="ts">
+	import '#lib/app.css';
 
 	const { children } = $props();
 </script>
@@ -8,7 +8,7 @@
 	{@render children()}
 </main>
 
-<style lang="scss">
+<style>
 	main {
 		overflow: hidden;
 		height: 100vh;

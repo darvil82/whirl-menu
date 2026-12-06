@@ -81,11 +81,11 @@
 	</div>
 </div>
 
-<style lang="scss">
+<style>
 	.tray {
 		--unit-scalar: 1;
-		$side-inset: 15vw;
-		$offset: 1vw;
+		--side-inset: 15vw;
+		--offset: 1vw;
 		display: flex;
 		gap: 1rem;
 		padding: 1vh;
@@ -93,7 +93,7 @@
 		border: 0.5rem solid rgba(240, 240, 240, 0.466);
 		filter: drop-shadow(calc(0.5rem * var(--unit-scalar)) 0.5rem rgba(0, 0, 0, 0.24));
 		justify-content: end;
-		padding-left: calc($side-inset + 5vw);
+		padding-left: calc(var(--side-inset) + 5vw);
 		border-radius: 10vh;
 
 		&.hidden {
@@ -101,21 +101,21 @@
 		}
 
 		&.left {
-			transform-origin: calc(-1 * $offset) center;
-			transform: translate(calc(-1 * $side-inset));
+			transform-origin: calc(-1 * var(--offset)) center;
+			transform: translate(calc(-1 * var(--side-inset)));
 		}
 
 		&.right {
 			scale: -1 1;
 			/* honestly just a bunch of calcs that seem to work, i barely understand this. with the scale applied, things behave funny.
 			seems like multiplying the translation by 2 does exactly what i want. */
-			transform-origin: calc(100% + $offset) center;
-			transform: translate(calc(100% + $offset * 2 - $side-inset));
+			transform-origin: calc(100% + var(--offset)) center;
+			transform: translate(calc(100% + var(--offset) * 2 - var(--side-inset)));
 
 			--unit-scalar: -1;
 
 			.content {
-				// keep the content fine since we inverted the whole thing hozriontally
+				/* keep the content fine since we inverted the whole thing hozriontally */
 				scale: -1 1;
 			}
 		}
@@ -144,44 +144,44 @@
 			animation: slide-out 0.2s linear;
 		}
 
-		@keyframes rotate-1 {
-			from {
-				rotate: 0deg;
-			}
-			to {
-				rotate: -90deg;
-			}
-		}
-
-		@keyframes rotate-2 {
-			from {
-				rotate: 90deg;
-			}
-			to {
-				rotate: 0deg;
-			}
-		}
-
-		@keyframes slide-out {
-			from {
-				translate: 0%;
-			}
-			to {
-				translate: calc(var(--unit-scalar) * -100%);
-			}
-		}
-
-		@keyframes slide-in {
-			from {
-				translate: calc(var(--unit-scalar) * -100%);
-			}
-			to {
-				translate: 0%;
-			}
-		}
-
 		&.animating {
 			pointer-events: none;
+		}
+	}
+
+	@keyframes rotate-1 {
+		from {
+			rotate: 0deg;
+		}
+		to {
+			rotate: -90deg;
+		}
+	}
+
+	@keyframes rotate-2 {
+		from {
+			rotate: 90deg;
+		}
+		to {
+			rotate: 0deg;
+		}
+	}
+
+	@keyframes slide-out {
+		from {
+			translate: 0%;
+		}
+		to {
+			translate: calc(var(--unit-scalar) * -100%);
+		}
+	}
+
+	@keyframes slide-in {
+		from {
+			translate: calc(var(--unit-scalar) * -100%);
+		}
+		to {
+			translate: 0%;
 		}
 	}
 </style>

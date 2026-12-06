@@ -1,4 +1,4 @@
-<script lang="typescript">
+<script lang="ts">
 	import SOUNDS from '#lib/assets/sounds/soundsDefinition.ts';
 	import Button from '#lib/components/button/Button.svelte';
 	import ScrollArrow from '#lib/components/ScrollArrow.svelte';
@@ -88,7 +88,7 @@
 	</div>
 {/if}
 
-<style lang="scss">
+<style>
 	.banner-wrapper {
 		position: fixed;
 		display: grid;
@@ -97,19 +97,19 @@
 		padding: 0em;
 		height: 100vh;
 
-		$duration-in: 0.4s;
-		$duration-out: 0.6s;
-		$tfunction-in: cubic-bezier(0.55, 0.055, 0.675, 0.19);
-		$tfunction-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+		--duration-in: 0.4s;
+		--duration-out: 0.6s;
+		--tfunction-in: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+		--tfunction-out: cubic-bezier(0.215, 0.61, 0.355, 1);
 
 		&,
 		.content {
 			transition:
-				scale $duration-out $tfunction-out,
-				translate $duration-out $tfunction-out,
-				padding $duration-out $tfunction-out,
-				opacity $duration-out,
-				background $duration-out;
+				scale var(--duration-out) var(--tfunction-out),
+				translate var(--duration-out) var(--tfunction-out),
+				padding var(--duration-out) var(--tfunction-out),
+				opacity var(--duration-out),
+				background var(--duration-out);
 		}
 
 		.content {
@@ -125,7 +125,7 @@
 			opacity: 0;
 
 			&:not(.interactable) {
-				mask: url('../../../../lib/assets/images/channels/channel_mask_lr.png'); // switch to high res mask when finally zommed in
+				mask: url('../../../../lib/assets/images/channels/channel_mask_lr.png'); /* switch to high res mask when finally zommed in */
 				mask-size: 100% 100%;
 				pointer-events: none;
 			}
@@ -142,33 +142,35 @@
 			}
 
 			.options {
-				$gradient: radial-gradient(40vw at 50% -75%, rgba(255, 255, 255, 1), transparent);
+				--gradient: radial-gradient(40vw at 50% -75%, rgba(255, 255, 255, 1), transparent);
 				position: relative;
 				display: grid;
 				grid-template-columns: 0.5fr 1fr 1fr 0.5fr;
 				gap: 3em;
 				padding: 2.5em;
 				padding-top: 0.75em;
-				background: $gradient, lines-repeating-gradient(#cecec4, #e4e4e1);
+				background:
+					var(--gradient),
+					repeating-linear-gradient(to bottom, #e4e4e1, #e4e4e1 0.2vh, #cecec4 0.2vh, #cecec4 0.8vh);
 
 				&::before {
-					$curvature: 0.32em;
-					$border: 0.1em;
+					--curvature: 0.32em;
+					--border: 0.1em;
 					position: absolute;
 					content: '';
 					inset-inline: -2%;
-					top: -$curvature;
-					height: $curvature * 2;
+					top: calc(var(--curvature) * -1);
+					height: calc(var(--curvature) * 2);
 					clip-path: polygon(
 						0 -100%,
 						100% -100%,
 						100% 52%,
 						0 52%
-					); // 52 seems to work fine at the edge of the bottom
-					background: $gradient, #cecec4;
+					); /* 52 seems to work fine at the edge of the bottom */
+					background: var(--gradient), #cecec4;
 					border-top-left-radius: 50%;
 					border-top-right-radius: 50%;
-					box-shadow: 0 -#{$border} 0 0 black;
+					box-shadow: 0 calc(var(--border) * -1) 0 0 black;
 				}
 
 				:global(button) {
@@ -197,11 +199,11 @@
 			&,
 			.content {
 				transition:
-					scale $duration-in $tfunction-in,
-					translate $duration-in $tfunction-in,
-					padding $duration-in $tfunction-in,
-					opacity $duration-in,
-					background $duration-in;
+					scale var(--duration-in) var(--tfunction-in),
+					translate var(--duration-in) var(--tfunction-in),
+					padding var(--duration-in) var(--tfunction-in),
+					opacity var(--duration-in),
+					background var(--duration-in);
 			}
 		}
 	}

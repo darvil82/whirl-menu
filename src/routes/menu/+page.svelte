@@ -1,4 +1,4 @@
-<script lang="typescript">
+<script lang="ts">
 	import CircleButton from '#lib/components/button/CircleButton.svelte';
 	import Cursor from '#lib/components/Cursor.svelte';
 	import ScrollArrow from '#lib/components/ScrollArrow.svelte';
@@ -82,25 +82,25 @@
 	onKeyDownPredicate={() => !Menu.instance().channels.draggableEnvironment.isDragging}
 />
 
-<style lang="scss">
+<style>
 	.menu {
 		display: flex;
 		flex-direction: column;
-		$duration-in: 0.4s;
-		$duration-out: 0.6s;
+		--duration-in: 0.4s;
+		--duration-out: 0.6s;
 		will-change: contents;
 		height: 100%;
 
 		scale: 1;
 		transition:
-			all $duration-out cubic-bezier(0.215, 0.61, 0.355, 1),
+			all var(--duration-out) cubic-bezier(0.215, 0.61, 0.355, 1),
 			transform-origin 0s;
 
 		&.zoom {
 			scale: 5;
-			translate: -10vw 3vh; // slight offsets to make zoom look better
+			translate: -10vw 3vh; /* slight offsets to make zoom look better */
 			transition:
-				all #{$duration-in + 0.07s} cubic-bezier(0.55, 0.055, 0.865, 0.115),
+				all calc(var(--duration-in) + 0.07s) cubic-bezier(0.55, 0.055, 0.865, 0.115),
 				transform-origin 0s;
 		}
 	}

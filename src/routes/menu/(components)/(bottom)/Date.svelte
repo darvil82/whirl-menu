@@ -4,7 +4,7 @@
 
 <span class="date"> {time.dateFormatted} </span>
 
-<style lang="scss">
+<style>
 	.date {
 		position: absolute;
 		top: 50%;

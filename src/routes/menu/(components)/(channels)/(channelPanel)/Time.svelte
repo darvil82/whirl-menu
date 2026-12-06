@@ -1,4 +1,4 @@
-<script lang="typescript">
+<script lang="ts">
 	import { time } from '#lib/scripts/time.svelte.ts';
 	import { fade } from 'svelte/transition';
 
@@ -27,9 +27,7 @@
 	{/if}
 </div>
 
-<style lang="scss">
-	$border-thickness: 0.2rem;
-
+<style>
 	.time {
 		flex-shrink: 0;
 		display: flex;
@@ -42,26 +40,26 @@
 		position: relative;
 		isolation: isolate;
 		padding-bottom: 1.5vh;
-		background: $background-repeating-gradient;
-		filter: drop-shadow(0rem $border-thickness 0rem $color-highlight-blue);
+		background: var(--background-repeating-gradient);
+		filter: drop-shadow(0rem 0.2rem 0rem var(--color-highlight-blue));
 
 		&::before,
 		&::after {
 			content: '';
 			position: absolute;
 			inset-block: 0;
-			background: $background-repeating-gradient;
+			background: var(--background-repeating-gradient);
 			clip-path: url('../../../../../lib/assets/images/channels/channel_panel_mask.svg#mask');
 			z-index: -1;
 		}
 
 		&::before {
 			left: -90%;
-			right: 99%; // to fix weird artifact
+			right: 99%; /* to fix weird artifact */
 		}
 
 		&::after {
-			left: 99%; // to fix weird artifact
+			left: 99%; /* to fix weird artifact */
 			right: -90%;
 			transform: scaleX(-1);
 		}
@@ -72,7 +70,7 @@
 			flex-shrink: 0;
 			font-family: 'Segments';
 			font-size: 7vh;
-			color: $color-gray-dark;
+			color: var(--color-gray-dark);
 			letter-spacing: 0.5rem;
 			line-height: 1;
 
@@ -83,7 +81,7 @@
 
 		.text-wii-menu {
 			font-size: 3.5vh;
-			color: $color-highlight-blue;
+			color: var(--color-highlight-blue);
 			letter-spacing: 0.15rem;
 			position: absolute;
 			text-wrap: nowrap;
@@ -94,22 +92,22 @@
 
 		.colon {
 			animation: blink 1s infinite alternate;
-			// width: 1rem;
+			/* width: 1rem; */
+		}
+	}
 
-			@keyframes blink {
-				0% {
-					opacity: 0;
-				}
-				45% {
-					opacity: 0;
-				}
-				55% {
-					opacity: 1;
-				}
-				100% {
-					opacity: 1;
-				}
-			}
+	@keyframes blink {
+		0% {
+			opacity: 0;
+		}
+		45% {
+			opacity: 0;
+		}
+		55% {
+			opacity: 1;
+		}
+		100% {
+			opacity: 1;
 		}
 	}
 </style>

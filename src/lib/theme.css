@@ -1,0 +1,15 @@
+:root {
+	--color-highlight-blue: #38add1;
+	--color-light: #f1f1f1;
+	--color-light-dark: #e4e4e4;
+	--color-gray: #b5b5b5;
+	--color-gray-dark: #9b9b9b;
+	--color-dark: #525252;
+	--highlight-border: 0.3rem solid var(--color-highlight-blue);
+	--background-repeating-gradient: repeating-linear-gradient(to bottom,
+			var(--color-light),
+			var(--color-light) 0.2vh,
+			var(--color-light-dark) 0.2vh,
+			var(--color-light-dark) 0.8vh);
+
+}

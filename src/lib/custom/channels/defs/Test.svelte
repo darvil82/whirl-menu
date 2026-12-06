@@ -1,4 +1,4 @@
-<script lang="typescript">
+<script lang="ts">
 	import type { ChannelThumbnailData } from '#lib/scripts/menu/channels/runtimeChannel.ts';
 
 	const props: ChannelThumbnailData = $props();
@@ -8,7 +8,7 @@
 	<span>Test channel</span>
 </div>
 
-<style lang="scss">
+<style>
 	.c {
 		position: absolute;
 		inset: 0;
@@ -18,21 +18,21 @@
 
 		span {
 			animation: dance 3s infinite;
+		}
+	}
 
-			@keyframes dance {
-				100% {
-					transform: rotate(0deg);
-				}
-				25% {
-					transform: rotate(5deg);
-				}
-				50% {
-					transform: rotate(-5deg);
-				}
-				75% {
-					transform: rotate(5deg);
-				}
-			}
+	@keyframes dance {
+		100% {
+			transform: rotate(0deg);
+		}
+		25% {
+			transform: rotate(5deg);
+		}
+		50% {
+			transform: rotate(-5deg);
+		}
+		75% {
+			transform: rotate(5deg);
 		}
 	}
 </style>

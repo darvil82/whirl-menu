@@ -1,4 +1,5 @@
-<script lang="typescript">
+<script lang="ts">
+	import "./base.css"
 	import { onMount } from 'svelte';
 	import { ButtonBehavior, type ButtonProps } from './base.svelte';
 
@@ -9,6 +10,7 @@
 </script>
 
 <button
+	class="styled-button"
 	bind:this={behavior.element}
 	class:clicked={behavior.isClicked}
 	class:no-border={behavior.props.noBorder}
@@ -18,9 +20,7 @@
 	<div class="button-effect"></div>
 </button>
 
-<style lang="scss">
-	@use './base.scss';
-
+<style>
 	button {
 		font-size: 5.5vh;
 		height: 15vh;
@@ -44,7 +44,7 @@
 		}
 
 		&::after {
-			$circle-size: 45%;
+			--circle-size: 45%;
 			content: '';
 			position: absolute;
 			top: 0.2em;
@@ -54,8 +54,8 @@
 			background: radial-gradient(
 				circle at 1.1em 1.75em,
 				transparent,
-				transparent $circle-size,
-				#fff $circle-size
+				transparent var(--circle-size),
+				#fff var(--circle-siz)e
 			);
 			clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
 			border-radius: 50rem;

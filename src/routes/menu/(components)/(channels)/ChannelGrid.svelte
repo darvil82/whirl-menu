@@ -1,4 +1,4 @@
-<script lang="typescript">
+<script lang="ts">
 	import {
 		PAGE_NUM_CHANNELS,
 		PAGE_NUM_COLUMNS,
@@ -46,7 +46,7 @@
 	{/each}
 </div>
 
-<style lang="scss">
+<style>
 	.channel-grid {
 		display: grid;
 		grid-template-columns: repeat(4, 1fr);

@@ -1,4 +1,4 @@
-<script lang="typescript">
+<script lang="ts">
 	import type { ChannelThumbnailData } from '#lib/scripts/menu/channels/runtimeChannel.ts';
 
 	const props: ChannelThumbnailData = $props();
@@ -9,36 +9,27 @@
 	<div class="logo-text">Wii</div>
 </div>
 
-<style lang="scss">
+<style>
 	.default {
-		$bg-1: #cfcfcf;
-		$bg-2: #dadada;
-		$highlight: #e6e6e6;
+		--bg-1: #cfcfcf;
+		--bg-2: #dadada;
+		--highlight: #e6e6e6;
 
 		position: absolute;
 		inset: 0;
 		isolation: isolate;
 		display: grid;
 		place-items: center;
-		background: linear-gradient(to top, $bg-2, $bg-1 20%, $bg-1 90%, $highlight);
+		background: linear-gradient(to top, var(--bg-2), var(--bg-1) 20%, var(--bg-1) 90%, var(--highlight));
 
 		&::before {
 			content: '';
 			position: absolute;
 			inset: 0;
 			top: -100%;
-			background: lines-repeating-gradient(transparent, $bg-2);
+			background: lines-repeating-gradient(transparent, var(--bg-2));
 			animation: scroll 30s linear infinite;
 			z-index: -1;
-
-			@keyframes scroll {
-				from {
-					translate: 0 50%;
-				}
-				to {
-					translate: 0 0;
-				}
-			}
 		}
 
 		&::after {
@@ -50,24 +41,6 @@
 			mask-mode: luminance;
 			background: rgba(44, 44, 44, 0.4);
 			animation: move 0.85s steps(3) infinite;
-
-			@keyframes move {
-				0% {
-					mask-position: -50% -50%;
-				}
-				25% {
-					mask-position: 50% -50%;
-				}
-				50% {
-					mask-position: 50% 50%;
-				}
-				75% {
-					mask-position: -50% 50%;
-				}
-				100% {
-					mask-position: -50% -50%;
-				}
-			}
 		}
 
 		.scrolling-effect {
@@ -89,17 +62,8 @@
 				white 64%,
 				transparent 68%
 			);
-			animation: test 60s calc(var(--start-offset, 0) * -1s) linear infinite;
+			animation: scroll 60s calc(var(--start-offset, 0) * -1s) linear infinite;
 			opacity: 0.2;
-
-			@keyframes test {
-				from {
-					translate: 0 100%;
-				}
-				to {
-					translate: 0 0;
-				}
-			}
 		}
 
 		&.optimize {
@@ -118,5 +82,41 @@
 		z-index: 1;
 		scale: 1.3 1;
 		text-shadow: 0 0 0.3rem currentColor;
+	}
+
+	@keyframes scroll {
+		from {
+			translate: 0 50%;
+		}
+		to {
+			translate: 0 0;
+		}
+	}
+
+	@keyframes move {
+		0% {
+			mask-position: -50% -50%;
+		}
+		25% {
+			mask-position: 50% -50%;
+		}
+		50% {
+			mask-position: 50% 50%;
+		}
+		75% {
+			mask-position: -50% 50%;
+		}
+		100% {
+			mask-position: -50% -50%;
+		}
+	}
+
+	@keyframes scroll {
+		from {
+			translate: 0 100%;
+		}
+		to {
+			translate: 0 0;
+		}
 	}
 </style>

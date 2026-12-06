@@ -1,5 +1,3 @@
-@use '../../utils.scss' as utils;
-
 @property --button-effect-opacity {
 	syntax: '<number>';
 	inherits: true;
@@ -10,20 +8,23 @@
 	5% {
 		transform: scale(1);
 	}
+
 	20% {
 		transform: scale(1.1);
 		--button-effect-opacity: 1;
 	}
+
 	30% {
 		transform: scale(1);
 		--button-effect-opacity: 1;
 	}
+
 	100% {
 		transform: scale(1);
 	}
 }
 
-button {
+.styled-button {
 	transition: scale 0.15s;
 	transform-origin: center;
 	text-align: center;
@@ -31,7 +32,7 @@ button {
 	text-wrap: nowrap;
 
 	&:not(.no-border) {
-		border: utils.highlight-border();
+		border: var(--highlight-border);
 	}
 
 	&.disabled {

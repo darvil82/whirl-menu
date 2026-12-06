@@ -1,4 +1,4 @@
-<script lang="typescript">
+<script lang="ts">
 	import cursor_default from '#lib/assets/images/cursor_default.png';
 	import cursor_fist from '#lib/assets/images/cursor_fist.png';
 	import { mouse } from '#lib/scripts/mouse.svelte.ts';
@@ -20,7 +20,7 @@
 	</div>
 {/if}
 
-<style lang="scss">
+<style>
 	.cursor {
 		filter: drop-shadow(0.4vh 0.4vh 0 rgba(0, 0, 0, 0.25));
 		position: absolute;
