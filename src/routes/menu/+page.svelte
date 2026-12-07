@@ -1,7 +1,7 @@
 <script lang="ts">
 	import CircleButton from '#lib/components/button/CircleButton.svelte';
 	import Cursor from '#lib/components/Cursor.svelte';
-	import ScrollArrow from '#lib/components/ScrollArrow.svelte';
+	import ScrollArrow from '#lib/components/scrollArrows/ScrollArrow.svelte';
 	import { MAX_PAGES } from '#lib/scripts/menu/channels/runtimeChannel.ts';
 	import { Menu } from '#lib/scripts/menu/menu.ts';
 	import { mouse } from '#lib/scripts/mouse.svelte.ts';

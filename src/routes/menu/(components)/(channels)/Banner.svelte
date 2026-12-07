@@ -1,7 +1,7 @@
 <script lang="ts">
 	import SOUNDS from '#lib/assets/sounds/soundsDefinition.ts';
 	import Button from '#lib/components/button/Button.svelte';
-	import ScrollArrow from '#lib/components/ScrollArrow.svelte';
+	import ScrollArrow from '#lib/components/scrollArrows/ScrollArrow.svelte';
 	import { PAGE_SCROLL_DELAY } from '#lib/scripts/menu/channels/runtimeChannel.ts';
 	import { Menu } from '#lib/scripts/menu/menu.ts';
 	import { SimpleSound } from '#lib/scripts/sound.ts';

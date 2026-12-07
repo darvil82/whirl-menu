@@ -78,12 +78,12 @@ export class ButtonBehavior {
 	}
 
 	public detach = () => {
-		this._element?.removeEventListener('click', this.onclick);
+		this._element?.removeEventListener('mousedown', this.onclick);
 		this._element?.removeEventListener('mouseenter', this.hover);
 	};
 
 	public attach = () => {
-		this._element?.addEventListener('click', this.onclick);
-		this._element?.addEventListener('mouseleave', this.hover);
+		this._element?.addEventListener('mousedown', this.onclick);
+		this._element?.addEventListener('mouseenter', this.hover);
 	};
 }
