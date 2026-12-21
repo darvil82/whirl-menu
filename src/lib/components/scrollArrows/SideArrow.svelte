@@ -3,6 +3,7 @@
 	import { Menu } from '#lib/scripts/menu/menu.ts';
 	import { onMount } from 'svelte';
 	import CircleButton from '../button/CircleButton.svelte';
+	import type { AnchorPosition, Direction1D } from '#lib/scripts/utils.svelte.ts';
 
 	const {
 		show = true,
@@ -12,7 +13,7 @@
 	}: {
 		show?: boolean;
 		onclick: (e?: MouseEvent) => void;
-		position: 'left' | 'right';
+		position: Direction1D;
 		onKeyDownPredicate?: () => boolean;
 	} = $props();
 
@@ -37,9 +38,7 @@
 	}
 
 	function hoverAutoClick(e: MouseEvent) {
-		if (isHovering && Menu.instance().channels.draggableEnvironment.isDragging) {
-			onclick(e);
-		}
+		if (isHovering && Menu.instance().channels.draggableEnvironment.isDragging) onclick(e);
 	}
 
 	function onmouseEnter(e: MouseEvent) {

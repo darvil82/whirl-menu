@@ -1,5 +1,5 @@
 <script lang="ts">
-	import "./base.css"
+	import './base.css';
 	import { onMount } from 'svelte';
 	import { ButtonBehavior, type ButtonProps } from './base.svelte';
 
@@ -55,7 +55,7 @@
 				circle at 1.1em 1.75em,
 				transparent,
 				transparent var(--circle-size),
-				#fff var(--circle-siz)e
+				#fff var(--circle-size)
 			);
 			clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
 			border-radius: 50rem;
