@@ -22,6 +22,8 @@
 
 <style>
 	button {
+		--effects-top: 0.3em;
+
 		font-size: 5.5vh;
 		height: 15vh;
 		padding-inline: 10vh;
@@ -35,11 +37,12 @@
 		&::before {
 			content: '';
 			position: absolute;
-			top: 0.2em;
-			inset-inline: 1em;
+			top: var(--effects-top);
+			inset-inline: 1.25em;
 			height: 0.82em;
 			background: #fff;
-			border-radius: 50rem;
+			border-top-right-radius: 50rem;
+			border-bottom-right-radius: 50rem;
 			z-index: -1;
 		}
 
@@ -47,7 +50,7 @@
 			--circle-size: 45%;
 			content: '';
 			position: absolute;
-			top: 0.2em;
+			top: var(--effects-top);
 			left: 0.3em;
 			height: 2em;
 			aspect-ratio: 1;
